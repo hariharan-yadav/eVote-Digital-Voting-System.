@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="done-wrap">
+{% if ok %}
+  <svg class="check" viewBox="0 0 104 104" fill="none" stroke="#138808" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="52" cy="52" r="46"/><path d="M30 54l16 16 30-34"/></svg>
+  <h1 class="ok">Your vote is recorded</h1>
+  <p class="lead">Thank you for voting. Your ballot is stored without your identity attached.</p>
+  <script>
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const cols = ["#ff9933", "#ffffff", "#138808", "#10264a"];
+    for (let i = 0; i < 70; i++) {
+      const d = document.createElement("i"); d.className = "confetti";
+      d.style.left = Math.random() * 100 + "vw"; d.style.background = cols[i % 4];
+      d.style.border = "1px solid #cdd7e6";
+      d.style.animationDuration = 2.2 + Math.random() * 2 + "s"; d.style.animationDelay = Math.random() * .6 + "s";
+      document.body.appendChild(d); setTimeout(() => d.remove(), 5500);
+    }
+  }
+  </script>
+{% else %}
+  <h1 class="bad">Vote not recorded</h1>
+  <p class="lead">This email has already been used to vote.</p>
+{% endif %}
+  <a href="{{ url_for('index') }}"><button type="button" class="ghost">Back to start</button></a>
+</div>
+{% endblock %}

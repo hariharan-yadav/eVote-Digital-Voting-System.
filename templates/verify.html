@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Enter the OTP</h1>
+<p class="lead">We sent a 6-digit code to <strong>{{ masked }}</strong>.</p>
+<form method="post" id="otpForm">
+  <div class="otp-row" id="boxes">
+    {% for i in range(6) %}<input class="otp-box" type="text" inputmode="numeric" maxlength="1" aria-label="Digit {{ i + 1 }}" autocomplete="{{ 'one-time-code' if i == 0 else 'off' }}">{% endfor %}
+  </div>
+  <input type="hidden" name="otp" id="otp">
+  <p class="timer" id="timer" role="timer">Code expires in <b id="clock"></b></p>
+  <button type="submit" class="block" id="go" disabled>Verify OTP</button>
+</form>
+<form method="post" action="{{ url_for('resend') }}">
+  <button type="submit" class="block ghost" id="resend" disabled>Resend OTP</button>
+</form>
+<script>
+const $ = id => document.getElementById(id);
+const boxes = [...document.querySelectorAll(".otp-box")];
+let remaining = {{ remaining }}, wait = {{ wait }};
+const code = () => boxes.map(b => b.value).join("");
+function sync() {
+  boxes.forEach(b => b.classList.toggle("filled", !!b.value));
+  const c = code(); $("otp").value = c;
+  $("go").disabled = c.length !== 6 || remaining <= 0;
+  if (c.length === 6 && remaining > 0) $("otpForm").requestSubmit();
+}
+boxes.forEach((b, i) => {
+  b.addEventListener("input", () => { b.value = b.value.replace(/\D/g, ""); if (b.value && boxes[i+1]) boxes[i+1].focus(); sync(); });
+  b.addEventListener("keydown", e => { if (e.key === "Backspace" && !b.value && boxes[i-1]) { boxes[i-1].focus(); boxes[i-1].value = ""; sync(); } });
+  b.addEventListener("focus", () => b.select());
+  b.addEventListener("paste", e => {
+    e.preventDefault();
+    const d = (e.clipboardData.getData("text") || "").replace(/\D/g, "").slice(0, 6);
+    d.split("").forEach((ch, k) => boxes[k].value = ch);
+    (boxes[Math.min(d.length, 5)]).focus(); sync();
+  });
+});
+boxes[0].focus();
+function tick() {
+  const m = Math.floor(remaining / 60), s = String(remaining % 60).padStart(2, "0");
+  if (remaining > 0) { $("timer").classList.remove("bad"); $("timer").innerHTML = "Code expires in <b>" + m + ":" + s + "</b>"; }
+  else { $("timer").classList.add("bad"); $("timer").textContent = "This code has expired. Request a new one."; $("go").disabled = true; }
+  $("resend").disabled = wait > 0;
+  $("resend").textContent = wait > 0 ? "Resend OTP in " + wait + "s" : "Resend OTP";
+}
+tick();
+setInterval(() => { if (remaining > 0) remaining--; if (wait > 0) wait--; tick(); }, 1000);
+</script>
+{% endblock %}

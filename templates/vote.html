@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Prime Minister of India</h1>
+<p class="lead">Capture your photo, choose one candidate, then review and cast your vote.</p>
+<form method="post" id="voteForm">
+  <section class="panel" aria-labelledby="h-photo">
+    <h2 id="h-photo">1. Capture your photo</h2>
+    <div class="camrow">
+      <div class="frame"><video id="cam" autoplay playsinline muted hidden></video><img id="preview" alt="Your captured photo" hidden><span id="ph">Camera is off</span></div>
+      <div class="camctl">
+        <button type="button" id="startBtn">Turn on camera</button>
+        <button type="button" id="capBtn" hidden>Capture photo</button>
+        <button type="button" id="retakeBtn" class="ghost" hidden>Retake photo</button>
+        <p id="camMsg" role="status"></p>
+      </div>
+    </div>
+    <canvas id="shot" hidden></canvas>
+    <input type="hidden" name="photo" id="photo">
+  </section>
+  <section aria-labelledby="h-cand">
+    <h2 id="h-cand">2. Choose your candidate</h2>
+    <div class="cands">
+      {% for c in candidates %}
+      <label class="ccard">
+        <input type="radio" name="candidate" value="{{ c.id }}" required data-name="{{ c.name }}" data-party="{{ c.party }}" data-logo="{{ url_for('static', filename='logos/' + c.logo) }}">
+        <img src="{{ url_for('static', filename='logos/' + c.logo) }}" alt="{{ c.party }} symbol">
+        <span class="cname">{{ c.name }}</span><span class="cparty">{{ c.party }}</span>
+        <span class="tick" aria-hidden="true">✓</span>
+      </label>
+      {% endfor %}
+    </div>
+  </section>
+  <div class="dock">
+    <ul class="checks"><li id="chkPhoto">Photo</li><li id="chkCand">Candidate</li></ul>
+    <button type="button" id="reviewBtn" disabled>Review your vote</button>
+  </div>
+</form>
+<dialog id="confirm" aria-labelledby="cTitle">
+  <h2 id="cTitle">Confirm your vote</h2>
+  <div class="sum"><img id="sumLogo" alt=""><div><b id="sumName"></b><br><span id="sumParty"></span></div><img id="sumPhoto" alt="Your photo"></div>
+  <p>You can't change your vote after you cast it.</p>
+  <div class="row"><button type="button" id="backBtn" class="ghost">Go back</button><button type="submit" form="voteForm" id="castBtn">Cast vote</button></div>
+</dialog>
+<script>
+const $ = id => document.getElementById(id);
+let stream;
+function refresh() {
+  const hasP = !!$("photo").value, sel = document.querySelector("input[name=candidate]:checked");
+  $("chkPhoto").classList.toggle("ok", hasP); $("chkCand").classList.toggle("ok", !!sel);
+  $("reviewBtn").disabled = !(hasP && sel);
+}
+async function startCam() {
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" }, audio: false });
+    $("cam").srcObject = stream; $("cam").hidden = false; $("preview").hidden = true; $("ph").hidden = true;
+    $("startBtn").hidden = true; $("retakeBtn").hidden = true; $("capBtn").hidden = false;
+    $("camMsg").textContent = "Centre your face, then capture.";
+  } catch (e) { $("camMsg").textContent = "Camera unavailable. Allow access in your browser and try again."; }
+}
+$("startBtn").onclick = startCam;
+$("retakeBtn").onclick = () => { $("photo").value = ""; refresh(); startCam(); };
+$("capBtn").onclick = () => {
+  const v = $("cam"), c = $("shot");
+  c.width = 320; c.height = Math.round(320 * v.videoHeight / v.videoWidth) || 240;
+  c.getContext("2d").drawImage(v, 0, 0, c.width, c.height);
+  $("photo").value = c.toDataURL("image/jpeg", 0.7); $("preview").src = $("photo").value;
+  stream.getTracks().forEach(t => t.stop());
+  $("cam").hidden = true; $("preview").hidden = false;
+  $("capBtn").hidden = true; $("retakeBtn").hidden = false; $("camMsg").textContent = "Photo captured."; refresh();
+};
+document.querySelectorAll("input[name=candidate]").forEach(r => r.addEventListener("change", refresh));
+$("reviewBtn").onclick = () => {
+  const r = document.querySelector("input[name=candidate]:checked");
+  $("sumLogo").src = r.dataset.logo; $("sumName").textContent = r.dataset.name;
+  $("sumParty").textContent = r.dataset.party; $("sumPhoto").src = $("photo").value;
+  $("confirm").showModal();
+};
+$("backBtn").onclick = () => $("confirm").close();
+$("voteForm").addEventListener("submit", e => {
+  if (!$("photo").value) { e.preventDefault(); return; }
+  $("castBtn").disabled = true; $("castBtn").textContent = "Casting…";
+});
+refresh();
+</script>
+{% endblock %}

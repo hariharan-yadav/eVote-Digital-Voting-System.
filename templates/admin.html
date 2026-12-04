@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Live results</h1>
+<div class="stats">
+  <div class="stat"><b id="voted">{{ voted }}</b>votes cast</div>
+  <div class="stat"><b id="registered">{{ registered }}</b>registered voters</div>
+</div>
+<div class="tools">
+  <label><input type="checkbox" id="auto" checked> Auto-refresh every 8 seconds</label>
+  <button type="button" class="ghost" id="now">Refresh now</button>
+  <span>Updated <span id="stamp">just now</span></span>
+</div>
+{% for r in results %}
+<div class="res" data-id="{{ r.id }}">
+  <img src="{{ url_for('static', filename='logos/' + r.logo) }}" alt="{{ r.party }} symbol">
+  <div>
+    <div class="top"><span><b>{{ r.name }}</b> <small>{{ r.party }}</small></span>
+      <span><b class="num">{{ r.total }}</b> <small class="pct"></small></span></div>
+    <div class="track"><div class="fill"></div></div>
+  </div>
+</div>
+{% endfor %}
+<h2 style="margin-top:30px">Voter log</h2>
+<p class="lead">Who voted and when. Photos are not linked to any candidate.</p>
+<input type="text" id="q" placeholder="Search by name or email" aria-label="Search voter log">
+<div style="overflow-x:auto;margin-top:12px"><table id="log">
+  <thead><tr><th>Photo</th><th>Name</th><th>Voted at (UTC)</th></tr></thead>
+  <tbody>{% for v in voters %}
+  <tr><td><img class="thumb" src="{{ v.face_photo }}" alt="Photo of {{ v.name }}"></td>
+      <td>{{ v.name }}<br><small>{{ v.email }}</small></td><td>{{ v.voted_at }}</td></tr>
+  {% endfor %}</tbody>
+</table></div>
+<script>
+const $ = id => document.getElementById(id);
+async function refresh() {
+  try {
+    const r = await fetch("{{ url_for('admin_results') }}", { headers: { Accept: "application/json" } });
+    if (!r.ok) return;
+    const d = await r.json(), sum = d.results.reduce((a, c) => a + c.total, 0);
+    d.results.forEach(c => {
+      const el = document.querySelector('[data-id="' + c.id + '"]'); if (!el) return;
+      const p = sum ? c.total / sum * 100 : 0;
+      el.querySelector(".num").textContent = c.total;
+      el.querySelector(".pct").textContent = p.toFixed(1) + "%";
+      el.querySelector(".fill").style.width = p + "%";
+    });
+    $("voted").textContent = d.voted; $("registered").textContent = d.registered;
+    $("stamp").textContent = new Date().toLocaleTimeString();
+  } catch (e) {}
+}
+$("now").onclick = refresh;
+setInterval(() => { if ($("auto").checked) refresh(); }, 8000);
+$("q").oninput = () => { const t = $("q").value.toLowerCase();
+  document.querySelectorAll("#log tbody tr").forEach(tr => tr.hidden = !tr.textContent.toLowerCase().includes(t)); };
+setTimeout(refresh, 50);
+</script>
+{% endblock %}

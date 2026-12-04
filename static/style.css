@@ -1,0 +1,147 @@
+:root{--navy:#10264a;--saffron:#ff9933;--green:#138808;--paper:#f4f7fb;--line:#cdd7e6;--muted:#4d5f80;--bad:#b3261e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--navy);font:18px/1.55 "Mukta",system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column}
+.eci{background:var(--navy);color:#fff}
+.stripe{height:8px;background:linear-gradient(90deg,var(--saffron) 33.3%,#fff 33.3% 66.6%,var(--green) 66.6%)}
+.brand{display:flex;align-items:center;gap:14px;max-width:940px;margin:0 auto;padding:14px 20px}
+.brand svg{flex:none}
+.brand strong{display:block;font:400 24px/1.1 "Rozha One",Georgia,serif}
+.brand span{font-size:15px;opacity:.85}
+ol.steps{display:flex;list-style:none;max-width:640px;margin:22px auto 0;padding:0 20px;gap:8px;width:100%}
+.steps li{flex:1;text-align:center;font-size:15px;color:var(--muted);border-top:4px solid var(--line);padding-top:6px;transition:border-color .3s}
+.steps li.done{border-color:var(--green);color:var(--green)}
+.steps li.current{border-color:var(--saffron);color:var(--navy);font-weight:700}
+main{width:100%;max-width:540px;margin:28px auto 40px;padding:0 20px;flex:1}
+main.wide{max-width:940px}
+h1{font:400 34px/1.15 "Rozha One",Georgia,serif;margin:0 0 8px}
+h2{font:400 22px/1.2 "Rozha One",Georgia,serif;margin:0 0 12px}
+.lead{margin:0 0 22px;color:var(--muted)}
+label{display:block;font-weight:600;margin:16px 0 6px}
+input[type=text],input[type=email],input[type=password]{width:100%;padding:12px;border:2px solid var(--line);border-radius:6px;font:inherit;background:#fff}
+input:focus,button:focus-visible,summary:focus-visible{outline:3px solid var(--saffron);outline-offset:1px}
+button{padding:12px 20px;border:2px solid var(--navy);border-radius:6px;background:var(--navy);color:#fff;font:700 17px "Mukta",system-ui,sans-serif;cursor:pointer;transition:background .15s,transform .1s}
+button:hover:not(:disabled){background:#1d3d70}
+button:active:not(:disabled){transform:scale(.98)}
+button:disabled{opacity:.4;cursor:not-allowed}
+button.block{width:100%;margin-top:18px}
+button.ghost{background:#fff;color:var(--navy)}
+button.ghost:hover:not(:disabled){background:#e9eef7}
+.toasts{max-width:540px;margin:18px auto 0;padding:0 20px}
+.toast{display:flex;justify-content:space-between;gap:10px;background:#fff3e0;border-left:5px solid var(--saffron);padding:10px 14px;margin-bottom:8px;animation:pop .25s}
+.toast .x{background:none;color:var(--navy);border:0;padding:0 6px;font-size:22px;line-height:1}
+@keyframes pop{from{transform:translateY(-6px);opacity:0}}
+.consent{display:flex;gap:12px;align-items:flex-start;font-weight:400;background:#fff;border:2px solid var(--line);border-radius:6px;padding:12px;cursor:pointer;margin-top:18px}
+.consent input{width:22px;height:22px;margin-top:3px;accent-color:var(--green);flex:none}
+.preview{display:flex;gap:14px;margin:0 0 24px;padding:0;list-style:none}
+.preview li{flex:1;text-align:center;background:#fff;border:2px solid var(--line);border-radius:10px;padding:10px 6px;font-size:14px;line-height:1.25;transition:transform .2s,border-color .2s}
+.preview li:hover{transform:translateY(-4px);border-color:var(--navy)}
+.preview img{width:56px;height:56px;object-fit:contain;display:block;margin:0 auto 6px}
+.otp-row{display:flex;gap:10px;justify-content:center;margin:20px 0 8px}
+.otp-box{width:52px;height:62px;text-align:center;font:700 28px "Mukta",system-ui,sans-serif;padding:0;border:2px solid var(--line);border-radius:8px;background:#fff}
+.otp-box.filled{border-color:var(--navy);background:#eef3fb}
+.timer{text-align:center;color:var(--muted);margin:6px 0 0}
+.timer.bad{color:var(--bad)}
+.panel{background:#fff;border:2px solid var(--line);border-radius:10px;padding:16px;margin-bottom:22px}
+.camrow{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.frame{width:240px;height:180px;background:#e6ecf5;border-radius:6px;overflow:hidden;display:grid;place-items:center;color:var(--muted);font-size:15px;text-align:center}
+.frame video,.frame img{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.camctl{display:flex;flex-direction:column;gap:8px;min-width:170px}
+.camctl p{margin:0;font-size:15px;color:var(--muted);min-height:1.4em}
+.cands{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.ccard{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;background:#fff;border:2px solid var(--line);border-radius:10px;padding:22px 12px;cursor:pointer;margin:0;transition:transform .2s,border-color .2s,box-shadow .2s}
+.ccard:hover{transform:translateY(-4px);border-color:var(--navy)}
+.ccard input{position:absolute;opacity:0}
+.ccard:has(input:focus-visible){outline:3px solid var(--saffron)}
+.ccard:has(input:checked){border-color:var(--saffron);background:#fff8ee;box-shadow:0 6px 18px rgba(16,38,74,.15)}
+.ccard img{width:120px;height:120px;object-fit:contain;margin-bottom:6px}
+.cname{font:400 21px/1.2 "Rozha One",Georgia,serif}
+.cparty{color:var(--muted);font-size:16px}
+.tick{position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:700;transform:scale(0);transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.ccard:has(input:checked) .tick{transform:scale(1)}
+.dock{position:sticky;bottom:0;background:#fff;border-top:2px solid var(--line);padding:12px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;margin:26px -20px 0;flex-wrap:wrap}
+.checks{display:flex;gap:18px;list-style:none;margin:0;padding:0;color:var(--muted)}
+.checks li::before{content:"○ "}
+.checks li.ok{color:var(--green);font-weight:600}
+.checks li.ok::before{content:"✓ "}
+dialog{border:0;border-radius:10px;padding:24px;max-width:440px;width:calc(100% - 32px);color:var(--navy)}
+dialog::backdrop{background:rgba(16,38,74,.65)}
+dialog[open]{animation:pop .2s}
+.sum{display:flex;align-items:center;gap:14px;margin:14px 0}
+.sum img:first-child{width:72px;height:72px;object-fit:contain}
+#sumPhoto{width:72px;height:54px;object-fit:cover;border-radius:4px;transform:scaleX(-1);margin-left:auto}
+.row{display:flex;gap:10px}.row button{flex:1}
+.done-wrap{text-align:center}
+.check{width:104px;height:104px;margin:8px auto 14px;display:block}
+.ok{color:var(--green)}.bad{color:var(--bad)}
+.confetti{position:fixed;top:-16px;width:9px;height:14px;z-index:9;animation:fall linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(108vh) rotate(720deg)}}
+@media (prefers-reduced-motion:no-preference){
+ .check circle,.check path{stroke-dasharray:300;stroke-dashoffset:300;animation:draw .8s .1s ease forwards}
+ .check path{animation-delay:.6s}
+ @keyframes draw{to{stroke-dashoffset:0}}
+}
+.stats{display:flex;gap:12px;margin:0 0 20px;flex-wrap:wrap}
+.stat{background:#fff;border:2px solid var(--line);border-radius:10px;padding:10px 18px;min-width:140px}
+.stat b{display:block;font:400 30px/1.2 "Rozha One",Georgia,serif}
+.tools{display:flex;gap:16px;align-items:center;margin:0 0 16px;flex-wrap:wrap;color:var(--muted);font-size:15px}
+.tools label{margin:0;font-weight:400}
+.res{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:center;background:#fff;border:2px solid var(--line);border-radius:10px;padding:14px;margin-bottom:10px}
+.res img{width:64px;height:64px;object-fit:contain}
+.res .top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.res small{color:var(--muted);font-size:15px}
+.track{height:12px;background:#e6ecf5;border-radius:6px;overflow:hidden;margin-top:6px}
+.fill{height:100%;background:var(--navy);width:0;transition:width .7s ease}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:16px}
+th,td{padding:10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+.thumb{width:64px;height:48px;object-fit:cover;border-radius:3px}
+footer{text-align:center;font-size:14px;color:var(--muted);padding:16px 20px;border-top:1px solid var(--line)}
+@media (max-width:480px){.otp-box{width:44px;height:54px}.frame{width:100%}}
+
+/* ---------- Clean UI refresh ---------- */
+:root{--navy:#10264a;--navy-2:#18345f;--saffron:#ff9933;--green:#138808;--paper:#f6f8fc;--line:#d9e1ee;--muted:#5c6b82;--bad:#b3261e;--shadow:0 12px 35px rgba(16,38,74,.08)}
+body{background:linear-gradient(180deg,#f7f9fc 0%,#eef3f9 100%);color:#172a46;font-size:17px}
+.eci{background:rgba(16,38,74,.98);box-shadow:0 3px 18px rgba(16,38,74,.12)}
+.stripe{height:5px}
+.brand{max-width:1080px;padding:15px 24px;gap:12px}
+.brand-logo{width:46px;height:46px;display:block;filter:drop-shadow(0 5px 10px rgba(0,0,0,.16))}
+.brand-copy strong{display:block;font:700 27px/1 "Mukta",system-ui,sans-serif;letter-spacing:.2px}
+.brand-copy span{display:block;margin-top:3px;font-size:14px;opacity:.78;letter-spacing:.25px}
+ol.steps{max-width:700px;margin:28px auto 0;gap:10px}
+.steps li{border-top-width:3px;padding-top:8px;font-size:14px}
+main{max-width:600px;margin:34px auto 48px;padding:0 22px}
+main.wide{max-width:1000px}
+h1{font-size:38px;letter-spacing:-.2px}
+h2{font-size:24px}
+.lead{font-size:17px;line-height:1.6}
+form,.panel,.done-wrap{background:rgba(255,255,255,.94);border:1px solid rgba(217,225,238,.95);border-radius:18px;padding:24px;box-shadow:var(--shadow)}
+main>h1+form{margin-top:20px}
+main>h1+form,.done-wrap{margin-top:18px}
+label{margin:18px 0 7px}
+input[type=text],input[type=email],input[type=password]{padding:13px 14px;border:1px solid var(--line);border-radius:10px;background:#fbfcfe;transition:border-color .15s,box-shadow .15s,background .15s}
+input[type=text]:focus,input[type=email]:focus,input[type=password]:focus{border-color:#7891b7;box-shadow:0 0 0 4px rgba(255,153,51,.14);background:#fff;outline:0}
+button{border:0;border-radius:10px;padding:13px 20px;background:var(--navy);box-shadow:0 6px 14px rgba(16,38,74,.12);transition:transform .15s,box-shadow .15s,background .15s}
+button:hover:not(:disabled){background:var(--navy-2);box-shadow:0 9px 20px rgba(16,38,74,.17);transform:translateY(-1px)}
+button.ghost{border:1px solid var(--line);box-shadow:none;background:#fff}
+button.ghost:hover:not(:disabled){background:#f4f7fb}
+button.block{margin-top:20px}
+.consent{border:1px solid var(--line);border-radius:12px;background:#f9fbfd;padding:14px;margin-top:20px}
+.preview{gap:12px;margin:4px 0 24px}
+.preview li{border:1px solid var(--line);border-radius:14px;padding:12px 7px;background:#fff;box-shadow:0 5px 16px rgba(16,38,74,.05)}
+.preview li:hover{transform:translateY(-2px);border-color:#a9bad2;box-shadow:0 8px 20px rgba(16,38,74,.09)}
+.preview img{width:52px;height:52px}
+.otp-row{gap:12px;margin:24px 0 10px}
+.otp-box{width:54px;height:60px;border:1px solid var(--line);border-radius:12px;box-shadow:0 4px 12px rgba(16,38,74,.04)}
+.panel{margin-bottom:24px}
+.cands{gap:16px}
+.ccard{border:1px solid var(--line);border-radius:16px;padding:24px 14px;box-shadow:0 6px 18px rgba(16,38,74,.05)}
+.ccard:hover{transform:translateY(-3px);border-color:#9fb2cd;box-shadow:0 12px 25px rgba(16,38,74,.1)}
+.ccard:has(input:checked){border-color:var(--saffron);box-shadow:0 12px 28px rgba(255,153,51,.15)}
+.dock{border:1px solid var(--line);border-radius:16px;margin:28px 0 0;padding:13px 16px;box-shadow:0 8px 25px rgba(16,38,74,.08)}
+dialog{border:1px solid var(--line);border-radius:18px;box-shadow:0 25px 70px rgba(16,38,74,.22)}
+.stats{gap:14px}
+.stat{border:1px solid var(--line);border-radius:14px;box-shadow:0 6px 18px rgba(16,38,74,.05)}
+.res{border:1px solid var(--line);border-radius:14px;box-shadow:0 5px 16px rgba(16,38,74,.05)}
+table{border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 6px 18px rgba(16,38,74,.05)}
+th{background:#f5f7fb;font-weight:700}
+footer{background:rgba(255,255,255,.6);border-top:1px solid var(--line)}
+@media(max-width:640px){main{padding:0 16px;margin-top:24px}.brand{padding:13px 17px}h1{font-size:32px}.panel,form,.done-wrap{padding:18px;border-radius:15px}.cands{grid-template-columns:1fr}.dock{margin-left:0;margin-right:0}.checks{width:100%;justify-content:center}.dock>button{width:100%}}

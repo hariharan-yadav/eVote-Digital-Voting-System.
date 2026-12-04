@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Election for Prime Minister of India</h1>
+<p class="lead">Register with your own Gmail address. A 6-digit OTP will be sent directly to your Gmail.</p>
+<ul class="preview" aria-label="Candidates on the ballot">
+  {% for c in preview %}<li><img src="{{ url_for('static', filename='logos/' + c.logo) }}" alt="{{ c.party }} symbol">{{ c.name }}</li>{% endfor %}
+</ul>
+<form method="post" id="regForm">
+  <label for="name">Full name</label>
+  <input id="name" name="name" type="text" required maxlength="80" autocomplete="name">
+  <label for="email">Gmail address</label>
+  <input id="email" name="email" type="email" required autocomplete="email" placeholder="you@gmail.com">
+  <label class="consent"><input type="checkbox" name="consent" value="1" id="consent" required>
+    <span>I agree to my face photo being captured and stored when I vote, to confirm who voted.</span></label>
+  <button type="submit" class="block" id="go" disabled>Send OTP</button>
+</form>
+<script>
+const $ = id => document.getElementById(id);
+const ok = () => $("go").disabled = !($("name").value.trim().length > 1 &&
+  /^[^@\s]+@gmail\.com$/i.test($("email").value.trim()) && $("consent").checked);
+["name","email","consent"].forEach(i => $(i).addEventListener("input", ok));
+ok();
+$("regForm").addEventListener("submit", () => { $("go").textContent = "Sending OTP…"; $("go").disabled = true; });
+</script>
+{% endblock %}

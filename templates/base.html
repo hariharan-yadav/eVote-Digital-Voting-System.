@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>eVote · Digital Voting System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&family=Rozha+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head><body>
+<header class="eci">
+  <div class="stripe"></div>
+  <div class="brand">
+    <img class="brand-logo" src="{{ url_for('static', filename='logo.svg') }}" alt="eVote logo">
+    <div class="brand-copy"><strong>eVote</strong><span>Digital Voting System</span></div>
+  </div>
+</header>
+{% if step %}
+<ol class="steps" aria-label="Progress">
+{% for n, label in [(1,'Register'),(2,'Verify OTP'),(3,'Vote'),(4,'Done')] %}
+  <li class="{% if n < step %}done{% elif n == step %}current{% endif %}"{% if n == step %} aria-current="step"{% endif %}>{{ label }}</li>
+{% endfor %}
+</ol>
+{% endif %}
+{% with msgs = get_flashed_messages() %}{% if msgs %}
+<div class="toasts">{% for m in msgs %}<div class="toast" role="alert"><span>{{ m }}</span><button type="button" class="x" aria-label="Dismiss" onclick="this.parentNode.remove()">×</button></div>{% endfor %}</div>
+{% endif %}{% endwith %}
+<main class="{% if request.endpoint in ('vote','admin') %}wide{% endif %}">
+{% block content %}{% endblock %}
+</main>
+<footer>Demo project for learning. Not affiliated with the Election Commission of India or any political party.</footer>
+</body></html>
